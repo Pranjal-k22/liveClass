@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Glassmorphism Theme - Green & Teal ===== */
+
+* {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #f0fdf4 0%, #f0fdfa 50%, #ecfdf5 100%);
+  background-attachment: fixed;
+  color: #1f2937;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ===== Glassmorphism Components ===== */
+
+.glass-card {
+  @apply backdrop-blur-md bg-glass-100 border border-white/20 rounded-2xl shadow-glass;
+}
+
+.glass-card-hover {
+  @apply glass-card hover:shadow-glass-lg hover:bg-glass-200 hover:border-white/30;
+}
+
+.glass-button {
+  @apply px-6 py-3 rounded-xl font-semibold backdrop-blur-md border border-white/20 shadow-glass transition-all duration-300 hover:shadow-glass-lg hover:border-white/40;
+}
+
+.glass-button-primary {
+  @apply glass-button bg-gradient-primary text-white hover:shadow-glass-lg hover:scale-105;
+}
+
+.glass-button-secondary {
+  @apply glass-button bg-glass-100 text-primary-700 hover:bg-glass-200;
+}
+
+.glass-input {
+  @apply w-full px-4 py-3 rounded-xl backdrop-blur-md bg-glass-100 border border-white/20 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-accent-400 focus:border-transparent;
+}
+
+.glass-label {
+  @apply block text-sm font-semibold text-primary-700 mb-2;
+}
+
+/* ===== Header Navigation ===== */
+
+nav {
+  @apply backdrop-blur-md bg-glass-100 border-b border-white/20 shadow-md sticky top-0 z-50;
+}
+
+nav a {
+  @apply text-primary-700 font-medium hover:text-accent-600 transition-colors;
+}
+
+nav a.active {
+  @apply text-accent-600 border-b-2 border-accent-500;
+}
+
+/* ===== Hero Section ===== */
+
+.hero-section {
+  @apply relative min-h-screen flex items-center justify-center overflow-hidden;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, rgba(20, 184, 166, 0.05) 100%);
+}
+
+.blob {
+  @apply absolute rounded-full mix-blend-multiply filter blur-3xl opacity-30;
+}
+
+.blob-green {
+  @apply bg-green-400;
+}
+
+.blob-teal {
+  @apply bg-teal-400;
+}
+
+/* ===== Feature Cards ===== */
+
+.feature-card {
+  @apply glass-card-hover p-6 text-center;
+}
+
+.feature-icon {
+  @apply w-12 h-12 rounded-full bg-gradient-primary flex items-center justify-center text-white mx-auto mb-4;
+}
+
+/* ===== Dashboard ===== */
+
+.dashboard-container {
+  @apply max-w-7xl mx-auto px-4 py-8;
+}
+
+.dashboard-header {
+  @apply glass-card p-8 mb-8;
+}
+
+.dashboard-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+/* ===== Session Card ===== */
+
+.session-card {
+  @apply glass-card-hover p-6 cursor-pointer;
+}
+
+.session-status {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold;
+}
+
+.status-live {
+  @apply bg-red-100 text-red-700;
+}
+
+.status-upcoming {
+  @apply bg-yellow-100 text-yellow-700;
+}
+
+.status-completed {
+  @apply bg-primary-100 text-primary-700;
+}
+
+/* ===== Video Container ===== */
+
+.video-container {
+  @apply relative w-full bg-black rounded-2xl overflow-hidden shadow-glass-lg border border-white/10;
+}
+
+.video-controls {
+  @apply absolute bottom-6 left-1/2 -translate-x-1/2 glass-card p-4 flex gap-3;
+}
+
+.video-button {
+  @apply w-12 h-12 rounded-full flex items-center justify-center text-white transition-all hover:scale-110;
+}
+
+.video-button-active {
+  @apply bg-gradient-primary;
+}
+
+.video-button-inactive {
+  @apply bg-red-500 hover:bg-red-600;
+}
+
+/* ===== Forms ===== */
+
+form {
+  @apply glass-card p-8;
+}
+
+.form-group {
+  @apply mb-6;
+}
+
+.form-error {
+  @apply text-red-500 text-sm mt-1;
+}
+
+.form-success {
+  @apply text-green-500 text-sm mt-1;
+}
+
+/* ===== Animations ===== */
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blob {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.5s ease-out;
+}
+
+.animate-slide-in-down {
+  animation: slideInDown 0.5s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 768px) {
+  .glass-card {
+    @apply p-4;
+  }
+  
+  .glass-button {
+    @apply px-4 py-2 text-sm;
+  }
+  
+  .dashboard-grid {
+    @apply grid-cols-1;
+  }
+}
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
